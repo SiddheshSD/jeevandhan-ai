@@ -1,0 +1,221 @@
+{
+  "info": {
+    "name": "Credit Score Backend API",
+    "description": "Complete API collection for Credit Score Backend Server",
+    "version": "3.0",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Core APIs",
+      "item": [
+        {
+          "name": "API Information",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/",
+              "host": ["{{baseUrl}}"],
+              "path": [""]
+            }
+          }
+        },
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/health",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "health"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Credit Scoring",
+      "item": [
+        {
+          "name": "Enhanced AI Credit Score",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"income\": 25000,\n  \"electricity\": 1500,\n  \"mobile\": 800,\n  \"water\": 500,\n  \"gas\": 700,\n  \"ghar_patti\": 8000,\n  \"secondary\": 2000,\n  \"existing_emis\": [\n    {\n      \"amount\": 5000,\n      \"tenure\": 24,\n      \"rate\": 12\n    }\n  ],\n  \"new_loans\": [\n    {\n      \"amount\": 50000,\n      \"tenure\": 36,\n      \"rate\": 14\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/credit-score",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "credit-score"]
+            }
+          }
+        },
+        {
+          "name": "TCS Assessment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"personal_info\": {\n    \"age\": 35,\n    \"income\": 50000,\n    \"employment_type\": \"salaried\"\n  },\n  \"financial_data\": {\n    \"monthly_income\": 50000,\n    \"monthly_expenses\": 30000,\n    \"existing_loans\": 2,\n    \"savings\": 100000\n  },\n  \"behavioral_data\": {\n    \"payment_history\": \"excellent\",\n    \"credit_utilization\": 0.3,\n    \"loan_defaults\": 0\n  },\n  \"asset_data\": {\n    \"property_value\": 2000000,\n    \"vehicle_value\": 500000,\n    \"liquid_assets\": 200000\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/tcs-assessment",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "tcs-assessment"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "NBCFDC APIs",
+      "item": [
+        {
+          "name": "NBCFDC Assessment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"beneficiary\": {\n    \"beneficiary_name\": \"John Doe\",\n    \"age\": 35,\n    \"gender\": \"male\",\n    \"category\": \"SC\",\n    \"state\": \"Maharashtra\",\n    \"district\": \"Mumbai\"\n  },\n  \"financial_profile\": {\n    \"monthly_income\": 25000,\n    \"electricity_bill_avg\": 1500,\n    \"mobile_recharge_avg\": 800,\n    \"water_bill_avg\": 500,\n    \"gas_expense_avg\": 700,\n    \"rent_or_emi\": 8000,\n    \"grocery_and_transport\": 5000,\n    \"other_expenses\": 2000\n  },\n  \"loan_application\": {\n    \"requested_amount\": 500000,\n    \"purpose\": \"business\",\n    \"tenure_months\": 36,\n    \"collateral_offered\": \"property\"\n  },\n  \"loan_history\": {\n    \"previous_loans\": 1,\n    \"monthly_emi_total\": 5000,\n    \"payment_delays\": 0,\n    \"defaults\": 0\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v2/nbcfdc/assess",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v2", "nbcfdc", "assess"]
+            }
+          }
+        },
+        {
+          "name": "NBCFDC Validation",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"beneficiary\": {\n    \"beneficiary_name\": \"John Doe\",\n    \"age\": 35,\n    \"gender\": \"male\"\n  },\n  \"financial_profile\": {\n    \"monthly_income\": 25000\n  },\n  \"loan_application\": {\n    \"requested_amount\": 500000\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v2/nbcfdc/validate",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v2", "nbcfdc", "validate"]
+            }
+          }
+        },
+        {
+          "name": "NBCFDC Schema",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v2/nbcfdc/schema",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v2", "nbcfdc", "schema"]
+            }
+          }
+        },
+        {
+          "name": "NBCFDC Assessments History",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v2/nbcfdc/assessments?limit=10&offset=0",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v2", "nbcfdc", "assessments"],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "10"
+                },
+                {
+                  "key": "offset", 
+                  "value": "0"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Utility APIs",
+      "item": [
+        {
+          "name": "EMI Calculator",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"principal\": 500000,\n  \"rate\": 12.5,\n  \"tenure\": 36\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/calculate-emi",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "calculate-emi"]
+            }
+          }
+        },
+        {
+          "name": "Batch Scenarios",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"scenarios\": [\n    {\n      \"name\": \"Scenario 1\",\n      \"principal\": 500000,\n      \"rate\": 12.5,\n      \"tenure\": 36\n    },\n    {\n      \"name\": \"Scenario 2\",\n      \"principal\": 500000,\n      \"rate\": 11.0,\n      \"tenure\": 48\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/batch-scenarios",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "batch-scenarios"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
